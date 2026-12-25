@@ -1,3 +1,7 @@
 .idea/** linguist-vendored
 platformio.ini linguist-vendored
 lib/** linguist-vendored
+CORDON/*.html linguist-vendored
+CORDON/*.css linguist-vendored
+CORDON/*.js linguist-vendored
+CORDON/*.py linguist-vendored
