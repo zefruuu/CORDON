@@ -21,12 +21,14 @@ body {
     filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%);
 }
 
-
 .hud-panel {
     position: absolute;
     top: 20px;
     right: 20px;
-    width: 320px;
+    width: 336px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    box-sizing: border-box;
     background: rgba(16, 22, 34, 0.92);
     border: 1px solid #2a3b5c;
     border-radius: 4px;
@@ -43,23 +45,6 @@ body {
     border-bottom: 1px solid #2a3b5c;
     padding-bottom: 8px;
     margin-bottom: 12px;
-}
-
-.addSensor-button {
-    display: inline-block;
-    padding: 6px 12px;
-    font-size: 12px;
-    border-radius: 2px;
-    font-weight: bold;
-    background: #1b382b;
-    color: #00ff66;
-    cursor: pointer;
-    transition: background 0.3s, color 0.3s;
-}
-
-.addSensor-button:hover {
-    background: #00ff66;
-    color: #1b382b;
 }
 
 .status-badge {
@@ -101,6 +86,8 @@ body {
 
 .tactical-input {
     width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
     background: #090c10;
     color: #e0e6ed;
     border: 1px solid #2a3b5c;
@@ -121,6 +108,12 @@ body {
     text-align: center;
 }
 
+.tactical-input-xs {
+    width: 44px;
+    flex: 0 0 44px;
+    text-align: center;
+}
+
 .hud-controls {
     display: flex;
     gap: 6px;
@@ -133,7 +126,7 @@ body {
     color: #4a90e2;
     border: 1px solid #2a3b5c;
     border-radius: 2px;
-    padding: 6px 10px;
+    padding: 6px 8px;
     font-family: 'Consolas', 'Courier New', monospace;
     font-size: 11px;
     font-weight: bold;
@@ -262,7 +255,6 @@ body {
     letter-spacing: 1.5px;
 }
 
-
 .wipe-box {
     border-color: #5c2020;
     border-top: 3px solid #ff3333;
@@ -270,4 +262,23 @@ body {
 
 .wipe-header {
     color: #ff4444;
+}
+
+.vector-arrow-icon {
+    background: transparent;
+    border: none;
+}
+
+.vector-hud-label {
+    background: rgba(16, 22, 34, 0.92);
+    border: 1px solid #ff3333;
+    color: #ffcc00;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 2px;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    pointer-events: none;
 }
